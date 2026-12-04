@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevConnect | Build Your Digital Future</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#" class="logo">Dev<span>Connect.</span></a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-buttons">
+      <button class="outline" onclick="showAuth('login')">Login</button>
+      <button class="primary" onclick="showAuth('register')">
+        Get Started
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="tag">YOUR DIGITAL FUTURE STARTS HERE</span>
+        <h1>We Build Websites That <span>Make An Impact.</span></h1>
+        <p>
+          Welcome to DevConnect. We create modern websites,
+          digital experiences and powerful online solutions
+          for individuals and businesses.
+        </p>
+        <div class="hero-buttons">
+          <button class="primary" onclick="showAuth('register')">
+            Start a Project
+          </button>
+          <a href="#portfolio" class="outline">Explore Our Work</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-heading">
+        <span class="tag">WHAT WE DO</span>
+        <h2>Our Services</h2>
+        <p>Everything you need to establish your online presence.</p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="service-icon">💻</div>
+          <h3>Website Development</h3>
+          <p>Modern, responsive websites built for your needs.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>UI/UX Design</h3>
+          <p>Beautiful interfaces that are easy to navigate.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">⚡</div>
+          <h3>Web Applications</h3>
+          <p>Interactive platforms designed to solve problems.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section portfolio" id="portfolio">
+      <div class="section-heading">
+        <span class="tag">OUR PROJECTS</span>
+        <h2>Explore Our Work</h2>
+        <p>Some examples of the digital experiences we can create.</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-image">🌐</div>
+          <h3>Business Website</h3>
+          <p>A professional business website.</p>
+          <button class="like-button" onclick="likeProject(this)">
+            ♡ <span>0</span> Likes
+          </button>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">🛒</div>
+          <h3>Online Store</h3>
+          <p>A modern online shopping experience.</p>
+          <button class="like-button" onclick="likeProject(this)">
+            ♡ <span>0</span> Likes
+          </button>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">📱</div>
+          <h3>Web Application</h3>
+          <p>A responsive application interface.</p>
+          <button class="like-button" onclick="likeProject(this)">
+            ♡ <span>0</span> Likes
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section-heading">
+        <span class="tag">LET'S WORK TOGETHER</span>
+        <h2>Have a Project in Mind?</h2>
+        <p>Tell us what you want to build.</p>
+      </div>
+
+      <form id="contactForm" class="contact-form">
+        <input name="name" placeholder="Your full name" required>
+        <input name="email" type="email" placeholder="Your email" required>
+        <textarea name="message" placeholder="Tell us about your project..."
+          required></textarea>
+        <button class="primary" type="submit">Send Message</button>
+      </form>
+      <p id="contactStatus" class="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#" class="logo">Dev<span>Connect.</span></a>
+    <p>Building digital experiences that matter.</p>
+    <p>© 2026 DevConnect. All rights reserved.</p>
+  </footer>
+
+  <!-- ACCOUNT MODAL -->
+  <div class="modal" id="authModal">
+    <div class="modal-content">
+      <button class="close" onclick="closeAuth()">×</button>
+
+      <h2 id="authTitle">Welcome Back</h2>
+      <p id="authDescription">Login to your account.</p>
+
+      <form id="authForm">
+        <input id="authName" placeholder="Your name">
+        <input id="authEmail" type="email" placeholder="Email address" required>
+        <input id="authPassword" type="password"
+          placeholder="Password" required minlength="8">
+        <button class="primary full" id="authSubmit" type="submit">
+          Login
+        </button>
+      </form>
+
+      <p id="authSwitch">
+        Don't have an account?
+        <a href="#" onclick="showAuth('register')">Register</a>
+      </p>
+      <p id="authStatus" class="status"></p>
+    </div>
+  </div>
+
+  <!-- USER DASHBOARD -->
+  <div class="modal" id="dashboardModal">
+    <div class="modal-content dashboard">
+      <button class="close" onclick="closeDashboard()">×</button>
+      <span class="tag">CLIENT PORTAL</span>
+      <h2 id="welcomeUser">Welcome!</h2>
+      <p>You are logged into your DevConnect demo account.</p>
+
+      <div class="dashboard-panel">
+        <h3>Request a Website</h3>
+        <form id="projectForm">
+          <input name="project" placeholder="What website do you need?" required>
+          <textarea name="details" placeholder="Describe your project..." required></textarea>
+          <button class="primary full">Submit Request</button>
+        </form>
+      </div>
+
+      <div class="dashboard-panel">
+        <h3>Send Me a Message</h3>
+        <form id="messageForm">
+          <textarea name="message" placeholder="Write your message..." required></textarea>
+          <button class="primary full">Send Message</button>
+        </form>
+      </div>
+
+      <button class="outline full" onclick="logout()">Logout</button>
+      <p id="dashboardStatus" class="status"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
